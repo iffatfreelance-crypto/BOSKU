@@ -3,6 +3,10 @@ project(BOSKU C)
 set(CMAKE_C_STANDARD 17)
 
 file(GLOB_RECURSE SOURCES "src/*.c")
-add_executable(bosku src/main.c)
+add_executable(bosku src/main.c
+        src/core/models.h
+        src/core/storage.h
+        src/karyawan/karyawan.c
+        )
 
 target_include_directories(bosku PRIVATE src)
