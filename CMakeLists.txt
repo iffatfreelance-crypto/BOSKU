@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.15)
+project(BOSKU C)
+set(CMAKE_C_STANDARD 17)
+
+file(GLOB_RECURSE SOURCES "src/*.c")
+add_executable(bosku src/main.c)
+
+target_include_directories(bosku PRIVATE src)
