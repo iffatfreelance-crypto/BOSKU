@@ -29,7 +29,7 @@ Aplikasi console untuk mengelola layanan servis, reservasi, penjualan suku cadan
 | 3 | Katalog layanan bengkel | ✓ | - | ✓ |
 | 4 | Pendaftaran servis (walk-in dan reservasi), assign montir | - | - | ✓ |
 | 5 | Pembelian suku cadang tanpa servis | - | - | ✓ |
-| 6 | Kelola dan pembatalan reservasi | ✓ | - | ✓ |
+| 6 | Kelola dan pembatalan reservasi | - | - | ✓ |
 | 7 | Pemrosesan servis, catat pemakaian suku cadang | - | ✓ | - |
 | 8 | Pembayaran dan laporan keuangan | ✓ | - | ✓ |
 | 9 | Riwayat transaksi dan servis | ✓ | ✓ | ✓ |
@@ -37,7 +37,7 @@ Aplikasi console untuk mengelola layanan servis, reservasi, penjualan suku cadan
 | 11 | Pengelolaan layanan | ✓ | - | - |
 | 12 | Pengelolaan pengguna | ✓ | - | - |
 
-- **Admin:** mengelola data master (layanan, suku cadang, akun), memantau servis dan transaksi, koreksi data terbatas, merekap laporan keuangan.
+- **Admin:** mengelola data master (layanan, suku cadang, akun), memantau servis, reservasi, dan transaksi (lewat Riwayat, tanpa membatalkan), koreksi data terbatas, merekap laporan keuangan.
 - **Kasir:** mendaftarkan servis, assign montir, menjual suku cadang, membatalkan reservasi, memproses pembayaran, merekap transaksi harian.
 - **Montir:** melihat tugas miliknya, mencatat pemeriksaan dan suku cadang, memperbarui status, melihat riwayat tugasnya.
 
@@ -52,8 +52,12 @@ Aplikasi console untuk mengelola layanan servis, reservasi, penjualan suku cadan
 3. Validasi:
    - Semua data terisi.
    - Reservasi minimal 1 jam sebelum jadwal.
-   - Batas akhir penerimaan pukul 17.00 WIB.
-   - Jumlah servis pada waktu yang sama tidak melebihi slot layanan.
+   - Pendaftaran (walk-in dan reservasi) hanya diterima sejak jam buka sampai pukul 17.00 WIB.
+   - Jam buka dan jumlah slot tiap layanan diinput oleh Admin.
+   - Slot layanan masih tersedia (tanpa durasi, berdasarkan status):
+      - Walk-in: slot terpakai oleh servis layanan itu yang sudah waktunya dan belum selesai (`MENUNGGU_DIPROSES` atau `DIPROSES`).
+      - Reservasi: dihitung dari servis aktif pada layanan, tanggal, dan jam yang sama **[ASUMSI]**.
+      - Slot kosong lagi saat status menjadi `MENUNGGU_PEMBAYARAN` atau `DIBATALKAN`.
 4. Jika gagal, tampilkan pesan agar data diperbaiki atau pilih jadwal lain.
 5. Kasir memilih montir yang jadwalnya tidak bentrok.
 6. Identitas kasir dicatat otomatis, status awal `MENUNGGU_DIPROSES`, data masuk ke daftar tugas montir.
@@ -63,13 +67,14 @@ Aplikasi console untuk mengelola layanan servis, reservasi, penjualan suku cadan
 1. Catat item dan jumlah, lalu cek stok.
 2. Stok cukup: simpan transaksi, kurangi stok, lanjut ke pembayaran.
 3. Stok kurang atau habis: tampilkan peringatan, kasir mengubah jumlah atau membatalkan item.
+4. Jika penjualan batal sebelum dibayar, stok dikembalikan.
 
 ### 4.3 Pemrosesan servis (Montir)
 
 1. Lihat daftar tugas, pilih satu, ubah status ke `DIPROSES`.
 2. Jika perlu suku cadang, catat item dan jumlah.
 3. Stok cukup: kurangi stok, biaya masuk ke tagihan.
-4. Stok kurang atau habis: konfirmasi ke pelanggan, lalu ganti pilihan atau lanjut tanpa suku cadang.
+4. Stok kurang atau habis: konfirmasi ke pelanggan, lalu input suku cadang lagi tanpa item yang habis. Jika tidak ada pengganti, servis lanjut tanpa suku cadang tersebut.
 5. Setelah selesai, ubah status ke `MENUNGGU_PEMBAYARAN`.
 
 ### 4.4 Pembayaran (Kasir)
@@ -99,24 +104,24 @@ MENUNGGU_DIPROSES -> DIPROSES -> MENUNGGU_PEMBAYARAN -> LUNAS
 
 ## 6. Data
 
-| File | Isi | Kolom utama |
-|------|-----|-------------|
-| `akun.dat` | Pengguna | id, username, password, role (1 admin, 2 kasir, 3 montir) |
-| `layanan.dat` | Katalog layanan | id, nama, harga, jumlah slot, aktif |
-| `sparepart.dat` | Suku cadang | id, nama, harga, stok, aktif |
-| `servis.dat` | Servis dan reservasi | id, jenis, pelanggan, telepon, nopol, idLayanan, keluhan, catatan montir, tanggal, jam, idMontir, idKasir, status, alasan batal |
-| `pemakaian.dat` | Suku cadang terpakai atau terjual | id, idServis atau idTransaksi, idSparepart, jumlah, harga saat itu |
-| `transaksi.dat` | Pembayaran | id, idServis (0 jika tanpa servis), tanggal, total, bayar, kembali, idKasir, status |
+Nama file mengikuti tabel di ERD dan PDM.
 
-- ID dibuat otomatis dan tidak dipakai ulang.
-- Data master dinonaktifkan, bukan dihapus, agar riwayat tetap utuh.
-- **[ASUMSI]** Jika `akun.dat` belum ada, program membuat satu akun admin awal secara otomatis.
+| File | untuk |
+|------|-------|
+| `karyawan.dat` | Karyawan |
+| `layanan.dat` | Layanan |
+| `suku_cadang.dat` | Suku_cadang |
+| `servis.dat` | Servis |
+| `detail_servis_suku_cadang.dat` | detail_servis_suku_cadang |
+| `penjualan_part.dat` | Penjualan_part |
+| `detail_penjualan_part.dat` | detail_penjualan_part |
+| `pengaturan.dat` | jam buka (tidak ada di ERD) |
 
 ## 7. Halaman per Peran
 
 | Peran | Menu sidebar |
 |-------|--------------|
-| Admin | Dashboard, Katalog, Reservasi, Pembayaran dan Laporan, Riwayat, Sparepart, Layanan, Pengguna, Logout |
+| Admin | Dashboard, Katalog, Pembayaran dan Laporan, Riwayat, Sparepart, Layanan, Pengguna, Logout |
 | Kasir | Dashboard, Katalog, Daftar Servis, Jual Sparepart, Reservasi, Pembayaran dan Laporan, Riwayat, Logout |
 | Montir | Dashboard, Tugas Saya, Riwayat, Logout |
 
@@ -163,8 +168,4 @@ bengkel/
 
 ## 11. Hal yang Belum Diputuskan
 
-- Berapa slot tiap layanan, berapa lama durasinya, dan jam buka bengkel?
-- Pukul 17.00 itu batas jadwal servis atau batas menerima pendaftaran? Apakah berlaku juga untuk walk-in?
 - "Koreksi data terbatas" oleh Admin mencakup apa saja?
-- Apa yang bisa dilakukan Admin di menu reservasi: hanya melihat, atau ikut membatalkan?
-- Jika penjualan suku cadang batal sebelum dibayar, apakah stok dikembalikan? (Usulan: ya.)
