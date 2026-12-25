@@ -7,6 +7,7 @@ add_executable(bosku src/main.c
         src/core/models.h
         src/core/storage.h
         src/karyawan/karyawan.c
+        src/login/login.c
         )
 
 target_include_directories(bosku PRIVATE src)

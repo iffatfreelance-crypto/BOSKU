@@ -83,7 +83,7 @@ int cari_karyawan_login(const char *username, const char *password, Karyawan *ha
     return 0;
 }
 
-void tambah_karyawan() {
+void tambah_karyawan(void) {
     Karyawan newKaryawan = {0};
     sprintf(newKaryawan.id_karyawan, "KRY-%03d", hitung_karyawan() + 1);
 
@@ -124,11 +124,85 @@ void tambah_karyawan() {
     fclose(fp);
 }
 
-void tampil_karyawan(void) {
+static const char *get_nama_role(int role) {
+    switch (role) {
+        case ROLE_ADMIN:
+            return "Admin";
+        case ROLE_MONTIR:
+            return "Montir";
+        case ROLE_KASIR:
+            return "Kasir";
+        default:
+            return "Unknown";
 
+    }
+}
+
+void tampil_karyawan(void) {
+    FILE *fp = fopen(FILE_KARYAWAN, "rb");
+    if (fp == NULL) {
+        printf("Belum ada data karyawan.\n");
+        return;
+    }
+
+    printf("%-10s | %-25s | %-18s | %-10s\n", "ID", "NAMA", "USERNAME", "ROLE");
+    printf("------------------------------\n");
+
+    int ada = 0;
+    Karyawan temp;
+
+    while (fread(&temp, sizeof(Karyawan), 1, fp) == 1) {
+        if (temp.is_active == 1) {
+            printf("%-10s | %-25s | %-18s | %-10s\n", temp.id_karyawan, temp.nama, temp.username, get_nama_role(temp.role));
+            ada = 1;
+        }
+    }
+
+    if (ada == 0) {
+        printf("Belum ada karyawan aktif\n");
+    }
+    fclose(fp);
 }
 
 void hapus_karyawan(void) {
+    tampil_karyawan();
+
+    char target_id[16];
+
+    printf("masukkan id target yang ingin dihapus : ");
+    scanf(" %15s", target_id);
+
+    if (strcmp(target_id, "KRY-001") == 0) {
+        printf("Akun admin utama tidak boleh dihapus\n");
+        return;
+    }
+
+    FILE *fp = fopen(FILE_KARYAWAN, "r+b");
+    if (fp == NULL) {
+        printf("Error saat membuka file!\n"); // bisa direfactor untuk reusable (error handling)
+        return;
+    }
+
+    int found = 0; Karyawan temp;
+
+    while (fread(&temp, sizeof(Karyawan), 1, fp) == 1) {
+        if (temp.is_active == 1 && strcmp(temp.id_karyawan, target_id) == 0) {
+            temp.is_active = 0;
+            fseek(fp, -(long)sizeof(Karyawan), SEEK_CUR);
+            fwrite(&temp, sizeof(Karyawan), 1, fp);
+            found = 1;
+            break;
+        }
+    }
+
+    if (found == 0) {
+        printf("Karyawan dengan id %s tidak ditemukan\n", target_id);
+    } else {
+        printf("Karyawan berhasil dinonaktifkan\n");
+    }
+
+    fclose(fp);
+    tampil_karyawan();
 
 }
 
