@@ -7,6 +7,7 @@
 #include "karyawan/karyawan.h"
 #include "login/login.h"
 #include "suku_cadang/suku_cadang.h"
+#include "core/ui.h"
 
 static void bersihkan_buffer(void) {
     int ch;
@@ -77,54 +78,79 @@ static void menu_admin(const Karyawan *admin) {
 }
 
 int main() {
-    _mkdir("data");
-    init_admin_default();
+    // _mkdir("data");
+    // init_admin_default();
+    //
+    // int choice = -1;
+    // Karyawan sesiKaryawan = {0};
+    //
+    // do {
+    //     printf("\n---- Selamat datang di bengkel BOSKU ----\n");
+    //     printf("1. Login\n");
+    //     printf("0. Keluar\n");
+    //
+    //     printf("Masukkan pilihan : ");
+    //     if (!baca_pilihan_menu(&choice)) {
+    //         printf("Input tidak valid! Masukkan angka 0 atau 1.\n");
+    //         choice = -1;
+    //         continue;
+    //     }
+    //
+    //     switch (choice) {
+    //         case 1: {
+    //             int authStatus = login(&sesiKaryawan);
+    //             bersihkan_buffer();
+    //             if (authStatus) {
+    //                 switch (sesiKaryawan.role) {
+    //                     case ROLE_ADMIN:
+    //                         menu_admin(&sesiKaryawan);
+    //                         break;
+    //                     case ROLE_MONTIR:
+    //                         printf("Menu Montir - %s\n", sesiKaryawan.nama);
+    //                         break;
+    //                     case ROLE_KASIR:
+    //                         printf("Menu Kasir - %s\n", sesiKaryawan.nama);
+    //                         break;
+    //                     default:
+    //                         printf("Role tidak dikenali.\n");
+    //                         break;
+    //                 }
+    //             }
+    //             break;
+    //         }
+    //         case 0:
+    //             printf("Terima kasih. Program selesai.\n");
+    //             break;
+    //         default:
+    //             printf("Pilihan tidak valid!\n");
+    //             break;
+    //     }
+    // } while (choice != 0);
+    ui_init("BOSKU - Test Primitif");
+    ui_clear();
+    ui_set_cursor(0);
 
-    int choice = -1;
-    Karyawan sesiKaryawan = {0};
+    ui_gotoxy(4, 2);
+    ui_set_color(UI_CLR_TEXT);
+    printf("BOSKU PANEL");
 
-    do {
-        printf("\n---- Selamat datang di bengkel BOSKU ----\n");
-        printf("1. Login\n");
-        printf("0. Keluar\n");
+    ui_gotoxy(4, 4);
+    ui_set_color(UI_CLR_ACCENT);
+    printf("  > Kelola Karyawan  ");
 
-        printf("Masukkan pilihan : ");
-        if (!baca_pilihan_menu(&choice)) {
-            printf("Input tidak valid! Masukkan angka 0 atau 1.\n");
-            choice = -1;
-            continue;
-        }
+    ui_gotoxy(4, 5);
+    ui_set_color(UI_CLR_MUTED);
+    printf("    Kelola Layanan   ");
 
-        switch (choice) {
-            case 1: {
-                int authStatus = login(&sesiKaryawan);
-                bersihkan_buffer();
-                if (authStatus) {
-                    switch (sesiKaryawan.role) {
-                        case ROLE_ADMIN:
-                            menu_admin(&sesiKaryawan);
-                            break;
-                        case ROLE_MONTIR:
-                            printf("Menu Montir - %s\n", sesiKaryawan.nama);
-                            break;
-                        case ROLE_KASIR:
-                            printf("Menu Kasir - %s\n", sesiKaryawan.nama);
-                            break;
-                        default:
-                            printf("Role tidak dikenali.\n");
-                            break;
-                    }
-                }
-                break;
-            }
-            case 0:
-                printf("Terima kasih. Program selesai.\n");
-                break;
-            default:
-                printf("Pilihan tidak valid!\n");
-                break;
-        }
-    } while (choice != 0);
+    ui_gotoxy(4, 7);
+    ui_set_color(UI_CLR_ERROR);
+    printf("Contoh pesan error");
+
+    ui_reset_color();
+    getchar();
+
+    ui_clear();
+    ui_set_cursor(1);
 
     return 0;
 }
