@@ -29,13 +29,11 @@ static void menu_admin(const Karyawan *admin) {
 
     do {
         printf("\n==== Menu Admin (%s) ====\n", admin->nama);
-        printf("1. katalog\n");
-        printf("2. reservasi\n");
-        printf("3. pembayaran dan laporan\n");
-        printf("4. Riwayat\n");
-        printf("5. sparepart\n");
-        printf("6. Layanan\n");
-        printf("7. pengguna\n");
+        printf("1. pembayaran dan laporan\n");
+        printf("2. Riwayat\n");
+        printf("3. sparepart\n");
+        printf("4. Layanan\n");
+        printf("5. pengguna\n");
         printf("0. logout\n");
         printf("Masukkan pilihan : ");
 
@@ -53,19 +51,13 @@ static void menu_admin(const Karyawan *admin) {
                 printf("Fitur Reservasi belum tersedia.\n");
                 break;
             case 3:
-                printf("Fitur Pembayaran dan Laporan belum tersedia.\n");
-                break;
-            case 4:
-                printf("Fitur Riwayat belum tersedia.\n");
-                break;
-            case 5:
                 menu_suku_cadang();
                 break;
-            case 6:
+            case 4:
                 menu_layanan();
                 break;
-            case 7:
-                printf("Fitur Pengguna belum tersedia di menu ini.\n");
+            case 5:
+                printf("masih maintanance sabar yaa");
                 break;
             case 0:
                 printf("Logout berhasil.\n");
