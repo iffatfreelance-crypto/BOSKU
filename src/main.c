@@ -7,6 +7,7 @@
 #include "karyawan/karyawan.h"
 #include "login/login.h"
 #include "suku_cadang/suku_cadang.h"
+#include "layanan/layanan.h"
 
 static void bersihkan_buffer(void) {
     int ch;
@@ -61,7 +62,7 @@ static void menu_admin(const Karyawan *admin) {
                 menu_suku_cadang();
                 break;
             case 6:
-                printf("Fitur Layanan belum tersedia.\n");
+                menu_layanan();
                 break;
             case 7:
                 printf("Fitur Pengguna belum tersedia di menu ini.\n");

@@ -10,6 +10,8 @@ add_executable(bosku src/main.c
         src/login/login.c
         src/suku_cadang/suku_cadang.h
         src/suku_cadang/suku_cadang.c
+        src/layanan/layanan.h
+        src/layanan/layanan.c
         )
 
 target_include_directories(bosku PRIVATE src)
