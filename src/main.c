@@ -34,7 +34,7 @@ static void menu_admin(const Karyawan *admin) {
         printf("2. Riwayat\n");
         printf("3. sparepart\n");
         printf("4. Layanan\n");
-        printf("5. pengguna\n");
+        printf("5. Karyawan\n");
         printf("0. logout\n");
         printf("Masukkan pilihan : ");
 
@@ -58,7 +58,7 @@ static void menu_admin(const Karyawan *admin) {
                 menu_layanan();
                 break;
             case 5:
-                printf("masih maintanance sabar yaa");
+                 menu_karyawan();
                 break;
             case 0:
                 printf("Logout berhasil.\n");
