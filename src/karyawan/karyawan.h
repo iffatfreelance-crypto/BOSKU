@@ -18,5 +18,5 @@ int cari_karyawan_login(const char *username, const char *password, Karyawan *ha
 void tambah_karyawan(void);
 void tampil_karyawan(void);
 void hapus_karyawan(void);
-
+void menu_karyawan(void);
 #endif //BOSKU_KARYAWAN_H

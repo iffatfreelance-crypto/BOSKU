@@ -7,6 +7,49 @@
 
 #define FILE_KARYAWAN "data/karyawan.dat"
 
+void menu_karyawan(void) {
+    int pilihan;
+
+    do {
+        printf("\n==== Kelola Karyawan ====\n");
+        printf("1. Tambah Karyawan\n");
+        printf("2. Tampilkan Karyawan\n");
+        printf("3. Hapus Karyawan\n");
+        printf("0. Kembali\n");
+        printf("Masukkan pilihan: ");
+
+        if (scanf("%d", &pilihan) != 1) {
+            int ch;
+            while ((ch = getchar()) != '\n' && ch != EOF) {
+            }
+            printf("Input harus berupa angka!\n");
+            pilihan = -1;
+            continue;
+        }
+        int ch;
+        while ((ch = getchar()) != '\n' && ch != EOF) {
+        }
+
+        switch (pilihan) {
+            case 1:
+                tambah_karyawan();
+                break;
+            case 2:
+                tampil_karyawan();
+                break;
+            case 3:
+                hapus_karyawan();
+                break;
+            case 0:
+                break;
+            default:
+                printf("Pilihan tidak tersedia!\n");
+                break;
+        }
+    } while (pilihan != 0); 
+    }
+
+
 int hitung_karyawan(void) {
     FILE* fp = fopen(FILE_KARYAWAN, "rb");
     Karyawan temp;
@@ -183,7 +226,8 @@ void hapus_karyawan(void) {
         return;
     }
 
-    int found = 0; Karyawan temp;
+    int found = 0;
+    Karyawan temp;
 
     while (fread(&temp, sizeof(Karyawan), 1, fp) == 1) {
         if (temp.is_active == 1 && strcmp(temp.id_karyawan, target_id) == 0) {
@@ -205,4 +249,5 @@ void hapus_karyawan(void) {
     tampil_karyawan();
 
 }
+
 
