@@ -97,8 +97,9 @@ int cek_username_ada(const char *username) {
         return 0;
     }
 
+    // menambahkan update untuk cek username, hanya username aktif saja
     while (fread(&temp, sizeof(Karyawan), 1, fp) == 1) {
-        if (strcmp(temp.username, username) == 0) {
+        if (strcmp(temp.username, username) == 0 && temp.is_active == 1) {
             fclose(fp);
             return 1;
         }
